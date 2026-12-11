@@ -1,13 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package com.mycompany.gardenservice_gui;
 
-/**
- *
- * @author Guest Account
- */
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+
 public class GardenService extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GardenService.class.getName());
@@ -170,36 +166,50 @@ public class GardenService extends javax.swing.JFrame {
             selectedService = "No service selected";
         }
 
-        double price = Double.parseDouble(priceField.getText());
+        try {
 
-        double discount = price * 0.05; // Calculate 5% discount
-        double discountedPrice = price - discount; // Subtract discount from price 
-        double vat = price * 0.15; // Calculate 5% discount
-        double finalPrice = discountedPrice + vat; // Calculate 15% VAT on the discounted price
+            double price = Double.parseDouble(priceField.getText());
 
-        String report = "MOVIE TICKET REPORT\n"
-                + "**************************************\n"
-                + "CUSTOMER NAME: " + customerName + "\n"
-                + "GARDEN SERVICE: " + selectedService + "\n"
-                + "VAT: R " + vat + "\n"
-                + "DISCOUNT: " + discount + "\n"
-                + "TOTAL : R " + finalPrice + "\n"
-                + "**************************************";
-        
-        // Displaying the report in a JOptionPane popup dialog
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                report,
-                "Garden Service Report",
-                javax.swing.JOptionPane.INFORMATION_MESSAGE
-        );
+            double discount = price * 0.05; // Calculate 5% discount
+            double discountedPrice = price - discount; // Subtract discount from price 
+            double vat = price * 0.15; // Calculate 5% discount
+            double finalPrice = discountedPrice + vat; // Calculate 15% VAT on the discounted price
+
+            String report = "CUSTOMER NAME: " + customerName + "\n"
+                    + "GARDEN SERVICE: " + selectedService + "\n"
+                    + "VAT: R " + vat + "\n"
+                    + "DISCOUNT: " + discount + "\n"
+                    + "TOTAL : R " + finalPrice + "\n"
+                    + "**************************************";
+
+            java.io.File file = new java.io.File("data.txt");
+
+            // Write and immediately close/save the file
+            try (FileWriter fw = new FileWriter(file, true); PrintWriter pw = new PrintWriter(fw)) {
+                pw.println(report);
+                pw.println("----------------------------");
+
+                // Displaying the report in a JOptionPane popup dialog
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        report + "\n\nSaved to:\n" + file.getAbsolutePath(),
+                        "Garden Service Report",
+                        javax.swing.JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: Enter numbers only in Price (e.g. 500).");
+        } catch (IOException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "File Error: " + e.getMessage());
+        }
 
 
     }//GEN-LAST:event_processMenuItemActionPerformed
 
     // process button functionality
     private void processButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_processButtonActionPerformed
-
+        processMenuItemActionPerformed(evt);
 
     }//GEN-LAST:event_processButtonActionPerformed
 
